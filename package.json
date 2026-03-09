@@ -10,6 +10,8 @@
     "dev:agent-loop": "pnpm --filter @novel-multiverse/agent-loop-service dev",
     "dev:story": "pnpm --filter @novel-multiverse/story-service dev",
     "dev:universe": "pnpm --filter @novel-multiverse/universe-service dev",
+    "dev:studio": "pnpm --filter @novel-multiverse/studio-web dev",
+    "dev:reader": "pnpm --filter @novel-multiverse/reader-web dev",
     "build": "pnpm -r --if-present build",
     "typecheck": "pnpm -r --if-present typecheck",
     "check": "pnpm typecheck"

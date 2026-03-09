@@ -40,6 +40,7 @@ This repository is the bootstrap baseline.
 - `agent-core-service` runs a real ReAct-style branch continuation loop
 - `story-service -> agent-loop-service -> agent-core-service` branch-run chain is wired
 - completed branch runs persist a real branch node and advance the branch pointer
+- `studio-web` and `reader-web` are now runnable Vite demos on top of the branch flow
 - migration bridge notes point back to `novel-copilot`
 
 ## First Commands
@@ -50,6 +51,8 @@ pnpm typecheck
 pnpm dev:story
 pnpm dev:agent-loop
 pnpm dev:agent-core
+pnpm dev:studio
+pnpm dev:reader
 ```
 
 ## AI Runtime Config
@@ -114,6 +117,11 @@ The last step now triggers:
 - `agent-loop-service` to manage the run record
 - `agent-core-service` to run a real orchestrator, execute tools, and generate branch content
 - `story-service` to persist the generated result as a new branch node and move the branch forward
+
+## Demo Surfaces
+
+- `studio-web`: an industrial control-room UI for creating stories, anchoring canon nodes, forking branches, and launching runs
+- `reader-web`: an editorial reading wall for inspecting canon nodes, branch nodes, branch pointers, and the latest generated output
 
 Current note:
 
