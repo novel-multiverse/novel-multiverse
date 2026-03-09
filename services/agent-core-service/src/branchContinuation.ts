@@ -2,7 +2,7 @@ import { ContinueBranchResponseSchema, type ContinueBranchRequest, type Continue
 import { createId } from '@novel-multiverse/runtime-kit';
 import { BranchAgentOrchestrator } from './orchestrator.js';
 import { BranchToolExecutor } from './branchToolExecutor.js';
-import { ScriptedBranchModelAdapter } from './scriptedBranchModelAdapter.js';
+import { createBranchModelAdapter } from './providerBranchModelAdapter.js';
 
 export async function prepareBranchContinuation(input: ContinueBranchRequest): Promise<ContinueBranchResponse> {
   const toolContext = {
@@ -13,7 +13,7 @@ export async function prepareBranchContinuation(input: ContinueBranchRequest): P
   };
 
   const toolExecutor = new BranchToolExecutor(toolContext);
-  const modelAdapter = new ScriptedBranchModelAdapter();
+  const modelAdapter = createBranchModelAdapter();
   const orchestrator = new BranchAgentOrchestrator(toolContext, toolExecutor, modelAdapter);
   const { draft, trace, promptPreview } = await orchestrator.run();
   const plannedTools = Array.from(new Set(

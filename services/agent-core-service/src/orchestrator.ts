@@ -4,7 +4,7 @@ import { buildContinueBranchPrompt, promptTasks } from '@novel-multiverse/prompt
 import type { BranchDraft, BranchToolContext } from './branchTools.js';
 import { AI_TOOLS, TOOL_DEFINITIONS } from './branchTools.js';
 import { BranchToolExecutor } from './branchToolExecutor.js';
-import { ScriptedBranchModelAdapter } from './scriptedBranchModelAdapter.js';
+import type { BranchModelAdapter } from './branchModelAdapter.js';
 
 const AgentTurnOutputSchema = z.object({
   thought: z.string(),
@@ -42,7 +42,7 @@ export class BranchAgentOrchestrator {
   constructor(
     private readonly context: BranchToolContext,
     private readonly toolExecutor: BranchToolExecutor,
-    private readonly modelAdapter: ScriptedBranchModelAdapter,
+    private readonly modelAdapter: BranchModelAdapter,
     private readonly config: AgentConfig = DEFAULT_AGENT_CONFIG,
   ) {}
 
@@ -234,4 +234,3 @@ export class BranchAgentOrchestrator {
     return trace.turns.reduce((sum, turn) => sum + turn.toolCalls.length, 0);
   }
 }
-

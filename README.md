@@ -51,6 +51,19 @@ pnpm dev:agent-loop
 pnpm dev:agent-core
 ```
 
+## AI Runtime Config
+
+`agent-core-service` will use a real provider-backed adapter when these env vars are present:
+
+```bash
+NMV_AI_PROVIDER=
+NMV_AI_MODEL=
+NMV_AI_API_KEY=
+NMV_AI_BASE_URL=
+```
+
+If they are missing, the service falls back to the built-in scripted adapter so the branch runtime remains runnable during bootstrap.
+
 ## First Working Endpoint
 
 `agent-core-service` now exposes:

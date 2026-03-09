@@ -1,16 +1,5 @@
-import type { BranchToolContext, BranchDraft } from './branchTools.js';
-
-type TurnRequest = {
-  userPrompt: string;
-  context: BranchToolContext;
-  maxToolCallsPerTurn: number;
-};
-
-type DraftRequest = {
-  context: BranchToolContext;
-  scenePlan: string;
-  writingNotes: string;
-};
+import type { BranchDraft } from './branchTools.js';
+import type { BranchModelAdapter, DraftRequest, TurnRequest } from './branchModelAdapter.js';
 
 function extractCurrentDraft(prompt: string): string {
   const marker = '[Current draft]';
@@ -21,7 +10,7 @@ function extractCurrentDraft(prompt: string): string {
   return prompt.slice(start + marker.length).trim();
 }
 
-export class ScriptedBranchModelAdapter {
+export class ScriptedBranchModelAdapter implements BranchModelAdapter {
   async generateTurn(request: TurnRequest): Promise<string> {
     const { userPrompt, context, maxToolCallsPerTurn } = request;
 
