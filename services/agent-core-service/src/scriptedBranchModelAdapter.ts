@@ -10,6 +10,10 @@ function extractCurrentDraft(prompt: string): string {
   return prompt.slice(start + marker.length).trim();
 }
 
+function normalizeBranchTitle(title: string): string {
+  return title.replace(/(?:\s*\/\s*Branch)+$/i, '').trim();
+}
+
 export class ScriptedBranchModelAdapter implements BranchModelAdapter {
   async generateTurn(request: TurnRequest): Promise<string> {
     const { userPrompt, context, maxToolCallsPerTurn } = request;
@@ -79,7 +83,7 @@ export class ScriptedBranchModelAdapter implements BranchModelAdapter {
 
   async generateBranchNode(request: DraftRequest): Promise<BranchDraft> {
     const { context, writingNotes } = request;
-    const title = `${context.sourceNodeTitle} / Branch`;
+    const title = `${normalizeBranchTitle(context.sourceNodeTitle)} / Branch`;
     const firstLoop = context.openLoops[0] ?? 'the unresolved threat';
     const secondLoop = context.openLoops[1] ?? 'the second unresolved thread';
     const continuity = writingNotes || 'Keep the branch tense and forward-driving.';

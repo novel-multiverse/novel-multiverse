@@ -39,6 +39,7 @@ This repository is the bootstrap baseline.
 - service entrypoints are scaffolded
 - `agent-core-service` runs a real ReAct-style branch continuation loop
 - `story-service -> agent-loop-service -> agent-core-service` branch-run chain is wired
+- completed branch runs persist a real branch node and advance the branch pointer
 - migration bridge notes point back to `novel-copilot`
 
 ## First Commands
@@ -112,11 +113,12 @@ The last step now triggers:
 - `story-service` to assemble branch continuation context
 - `agent-loop-service` to manage the run record
 - `agent-core-service` to run a real orchestrator, execute tools, and generate branch content
+- `story-service` to persist the generated result as a new branch node and move the branch forward
 
 Current note:
 
 - the orchestrator and tool execution are real
-- the default model adapter is still scripted, which is the next seam to replace with extracted provider-backed generation from `novel-copilot`
+- the provider-backed adapter is available through `NMV_AI_*` env vars, with scripted fallback when absent
 
 ## Reference Docs
 

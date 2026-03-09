@@ -38,6 +38,7 @@ export const BranchSchema = z.object({
   id: z.string(),
   storyId: z.string(),
   sourceNodeId: z.string(),
+  currentNodeId: z.string(),
   intent: z.string(),
   status: BranchStatusSchema.default('draft'),
   createdAt: z.string(),

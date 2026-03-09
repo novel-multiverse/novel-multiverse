@@ -98,6 +98,7 @@ storyApp.post('/nodes/:nodeId/forks', async (c) => {
     id: createId('branch'),
     storyId: sourceNode.storyId,
     sourceNodeId,
+    currentNodeId: sourceNodeId,
     intent: payload.intent,
     status: 'draft',
     createdAt: nowIso(),
@@ -141,7 +142,7 @@ storyApp.post('/branches/:branchId/runs', async (c) => {
     return c.json({ error: 'Branch not found' }, 404);
   }
 
-  const sourceNode = nodes.get(branch.sourceNodeId);
+  const sourceNode = nodes.get(branch.currentNodeId);
   if (!sourceNode) {
     return c.json({ error: 'Source node not found' }, 404);
   }
@@ -183,13 +184,46 @@ storyApp.post('/branches/:branchId/runs', async (c) => {
   }
 
   const run = BranchRunSchema.parse(responseBody);
-  branchRuns.set(run.id, run);
-  branches.set(branch.id, {
-    ...branch,
-    status: 'active',
-  });
+  let persistedRun = run;
 
-  return c.json(run, 202);
+  if (run.status === 'completed' && run.generatedContent.trim()) {
+    const outputNode = StoryNodeSchema.parse({
+      id: createId('node'),
+      storyId: sourceNode.storyId,
+      parentNodeId: sourceNode.id,
+      nodeType: 'branch',
+      title: run.generatedTitle || `${sourceNode.title} / Branch`,
+      content: run.generatedContent,
+      worldStateSnapshot: sourceNode.worldStateSnapshot,
+      characterStateSnapshot: sourceNode.characterStateSnapshot,
+      timelineSnapshot: sourceNode.timelineSnapshot,
+      openLoops: sourceNode.openLoops,
+      promptContextDigest: `${sourceNode.promptContextDigest || 'branch'}:${run.id}`,
+      createdAt: nowIso(),
+    });
+
+    nodes.set(outputNode.id, outputNode);
+    persistedRun = BranchRunSchema.parse({
+      ...run,
+      outputNodeId: outputNode.id,
+      updatedAt: nowIso(),
+    });
+
+    branches.set(branch.id, {
+      ...branch,
+      currentNodeId: outputNode.id,
+      status: 'active',
+    });
+  } else {
+    branches.set(branch.id, {
+      ...branch,
+      status: 'active',
+    });
+  }
+
+  branchRuns.set(persistedRun.id, persistedRun);
+
+  return c.json(persistedRun, 202);
 });
 
 storyApp.get('/runs/:runId', (c) => {
