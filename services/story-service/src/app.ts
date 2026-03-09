@@ -119,11 +119,14 @@ storyApp.get('/stories/:storyId/graph', (c) => {
     return c.json({ error: 'Story not found' }, 404);
   }
 
+  const storyBranches = Array.from(branches.values()).filter((branch) => branch.storyId === story.id);
+  const storyBranchIds = new Set(storyBranches.map((branch) => branch.id));
+
   const graph = StoryGraphSchema.parse({
     story,
     nodes: Array.from(nodes.values()).filter((node) => node.storyId === story.id),
-    branches: Array.from(branches.values()).filter((branch) => branch.storyId === story.id),
-    branchRuns: Array.from(branchRuns.values()).filter((run) => run.branchId.startsWith('branch_')),
+    branches: storyBranches,
+    branchRuns: Array.from(branchRuns.values()).filter((run) => storyBranchIds.has(run.branchId)),
   });
 
   return c.json(graph);
@@ -154,3 +157,10 @@ storyApp.post('/branch-runs', async (c) => {
   return c.json(run, 201);
 });
 
+storyApp.get('/runs/:runId', (c) => {
+  const run = branchRuns.get(c.req.param('runId'));
+  if (!run) {
+    return c.json({ error: 'Run not found' }, 404);
+  }
+  return c.json(run);
+});
