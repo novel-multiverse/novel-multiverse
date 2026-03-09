@@ -85,12 +85,18 @@ importers:
       '@novel-multiverse/prompt-assets':
         specifier: workspace:*
         version: link:../../packages/prompt-assets
+      '@novel-multiverse/provider-adapters':
+        specifier: workspace:*
+        version: link:../../packages/provider-adapters
       '@novel-multiverse/runtime-kit':
         specifier: workspace:*
         version: link:../../packages/runtime-kit
       hono:
         specifier: ^4.11.0
         version: 4.12.5
+      zod:
+        specifier: ^3.24.1
+        version: 3.25.76
     devDependencies:
       '@types/node':
         specifier: ^22.10.2
@@ -157,6 +163,9 @@ importers:
       '@hono/node-server':
         specifier: ^1.13.8
         version: 1.19.11(hono@4.12.5)
+      '@novel-multiverse/agent-protocol':
+        specifier: workspace:*
+        version: link:../../packages/agent-protocol
       '@novel-multiverse/domain-schema':
         specifier: workspace:*
         version: link:../../packages/domain-schema

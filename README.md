@@ -37,7 +37,7 @@ This repository is the bootstrap baseline.
 - core service boundaries are explicit
 - story graph and branch run schemas are defined
 - service entrypoints are scaffolded
-- `agent-core-service` accepts a real branch continuation contract
+- `agent-core-service` runs a real ReAct-style branch continuation loop
 - `story-service -> agent-loop-service -> agent-core-service` branch-run chain is wired
 - migration bridge notes point back to `novel-copilot`
 
@@ -82,7 +82,8 @@ It currently returns:
 - a normalized run id
 - prompt preview
 - planned tool sequence
-- lightweight agent trace
+- generated branch content
+- real tool-loop trace
 
 ## Wired Flow
 
@@ -97,7 +98,12 @@ The last step now triggers:
 
 - `story-service` to assemble branch continuation context
 - `agent-loop-service` to manage the run record
-- `agent-core-service` to prepare the continuation prompt and trace preview
+- `agent-core-service` to run a real orchestrator, execute tools, and generate branch content
+
+Current note:
+
+- the orchestrator and tool execution are real
+- the default model adapter is still scripted, which is the next seam to replace with extracted provider-backed generation from `novel-copilot`
 
 ## Reference Docs
 

@@ -10,6 +10,6 @@ agentCoreApp.get('/health', (c) => c.json({ service: 'agent-core-service', ok: t
 
 agentCoreApp.post('/tasks/continue-branch', async (c) => {
   const payload = ContinueBranchRequestSchema.parse(await c.req.json());
-  const response = prepareBranchContinuation(payload);
+  const response = await prepareBranchContinuation(payload);
   return c.json(response, 202);
 });

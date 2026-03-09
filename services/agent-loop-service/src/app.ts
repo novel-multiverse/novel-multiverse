@@ -28,6 +28,8 @@ agentLoopApp.post('/branch-runs', async (c) => {
     outputPreview: '',
     promptPreview: '',
     plannedTools: [],
+    generatedTitle: '',
+    generatedContent: '',
     trace: null,
     createdAt: now,
     updatedAt: now,
@@ -51,12 +53,14 @@ agentLoopApp.post('/branch-runs', async (c) => {
     const continuation = ContinueBranchResponseSchema.parse(await response.json());
     const runningRun = BranchRunSchema.parse({
       ...pendingRun,
-      status: 'running',
+      status: continuation.status,
       traceId: continuation.runId,
       task: continuation.task,
       outputPreview: continuation.outputPreview,
       promptPreview: continuation.promptPreview,
       plannedTools: continuation.plannedTools,
+      generatedTitle: continuation.generatedTitle,
+      generatedContent: continuation.generatedContent,
       trace: continuation.trace,
       updatedAt: nowIso(),
     });

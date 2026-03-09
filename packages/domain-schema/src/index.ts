@@ -54,6 +54,8 @@ export const BranchRunSchema = z.object({
   outputPreview: z.string().default(''),
   promptPreview: z.string().default(''),
   plannedTools: z.array(z.string()).default([]),
+  generatedTitle: z.string().default(''),
+  generatedContent: z.string().default(''),
   trace: z.unknown().nullable().default(null),
   createdAt: z.string(),
   updatedAt: z.string(),

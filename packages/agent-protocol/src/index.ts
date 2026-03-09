@@ -85,6 +85,8 @@ export const ContinueBranchResponseSchema = z.object({
   outputPreview: z.string(),
   promptPreview: z.string(),
   plannedTools: z.array(z.string()),
+  generatedTitle: z.string(),
+  generatedContent: z.string(),
   trace: AgentTraceSchema,
 });
 
@@ -105,4 +107,3 @@ export type BranchContinuationContext = z.infer<typeof BranchContinuationContext
 export type ContinueBranchRequest = z.infer<typeof ContinueBranchRequestSchema>;
 export type ContinueBranchResponse = z.infer<typeof ContinueBranchResponseSchema>;
 export type BranchRunEvent = z.infer<typeof BranchRunEventSchema>;
-

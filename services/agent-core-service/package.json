@@ -16,7 +16,8 @@
     "@novel-multiverse/prompt-assets": "workspace:*",
     "@novel-multiverse/provider-adapters": "workspace:*",
     "@novel-multiverse/runtime-kit": "workspace:*",
-    "hono": "^4.11.0"
+    "hono": "^4.11.0",
+    "zod": "^3.24.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
