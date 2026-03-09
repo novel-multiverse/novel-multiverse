@@ -14,6 +14,7 @@
     "@hono/node-server": "^1.13.8",
     "@novel-multiverse/agent-protocol": "workspace:*",
     "@novel-multiverse/prompt-assets": "workspace:*",
+    "@novel-multiverse/provider-adapters": "workspace:*",
     "@novel-multiverse/runtime-kit": "workspace:*",
     "hono": "^4.11.0"
   },
@@ -23,4 +24,3 @@
     "typescript": "^5.6.3"
   }
 }
-

@@ -9,3 +9,33 @@ export const promptTasks = {
   },
 } as const;
 
+export function buildContinueBranchPrompt(input: {
+  branchIntent: string;
+  sourceNodeTitle: string;
+  sourceNodeContent: string;
+  openLoops: string[];
+  continuityNotes: string[];
+  promptContextDigest: string;
+}): string {
+  const openLoops = input.openLoops.length > 0 ? input.openLoops.map((item, index) => `${index + 1}. ${item}`).join('\n') : '(none)';
+  const continuityNotes = input.continuityNotes.length > 0
+    ? input.continuityNotes.map((item, index) => `${index + 1}. ${item}`).join('\n')
+    : '(none)';
+
+  return [
+    `Branch intent: ${input.branchIntent}`,
+    `Source node: ${input.sourceNodeTitle}`,
+    '',
+    '[Source content]',
+    input.sourceNodeContent,
+    '',
+    '[Open loops]',
+    openLoops,
+    '',
+    '[Continuity notes]',
+    continuityNotes,
+    '',
+    '[Context digest]',
+    input.promptContextDigest || '(empty)',
+  ].join('\n');
+}
