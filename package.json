@@ -1,0 +1,21 @@
+{
+  "name": "novel-multiverse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.30.2",
+  "scripts": {
+    "dev:gateway": "pnpm --filter @novel-multiverse/gateway dev",
+    "dev:agent-core": "pnpm --filter @novel-multiverse/agent-core-service dev",
+    "dev:agent-loop": "pnpm --filter @novel-multiverse/agent-loop-service dev",
+    "dev:story": "pnpm --filter @novel-multiverse/story-service dev",
+    "dev:universe": "pnpm --filter @novel-multiverse/universe-service dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "check": "pnpm typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.6.3"
+  }
+}

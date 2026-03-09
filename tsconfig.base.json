@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "baseUrl": ".",
+    "paths": {
+      "@novel-multiverse/agent-protocol": ["packages/agent-protocol/src/index.ts"],
+      "@novel-multiverse/copilot-bridge": ["packages/copilot-bridge/src/index.ts"],
+      "@novel-multiverse/domain-schema": ["packages/domain-schema/src/index.ts"],
+      "@novel-multiverse/prompt-assets": ["packages/prompt-assets/src/index.ts"],
+      "@novel-multiverse/provider-adapters": ["packages/provider-adapters/src/index.ts"],
+      "@novel-multiverse/runtime-kit": ["packages/runtime-kit/src/index.ts"]
+    },
+    "types": ["node"],
+    "strict": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "forceConsistentCasingInFileNames": true,
+    "noUncheckedIndexedAccess": true
+  }
+}
