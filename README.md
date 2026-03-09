@@ -38,6 +38,7 @@ This repository is the bootstrap baseline.
 - story graph and branch run schemas are defined
 - service entrypoints are scaffolded
 - `agent-core-service` accepts a real branch continuation contract
+- `story-service -> agent-loop-service -> agent-core-service` branch-run chain is wired
 - migration bridge notes point back to `novel-copilot`
 
 ## First Commands
@@ -46,6 +47,7 @@ This repository is the bootstrap baseline.
 pnpm install
 pnpm typecheck
 pnpm dev:story
+pnpm dev:agent-loop
 pnpm dev:agent-core
 ```
 
@@ -81,6 +83,21 @@ It currently returns:
 - prompt preview
 - planned tool sequence
 - lightweight agent trace
+
+## Wired Flow
+
+The current minimal end-to-end flow is:
+
+1. `POST /stories`
+2. `POST /stories/:storyId/nodes`
+3. `POST /nodes/:nodeId/forks`
+4. `POST /branches/:branchId/runs`
+
+The last step now triggers:
+
+- `story-service` to assemble branch continuation context
+- `agent-loop-service` to manage the run record
+- `agent-core-service` to prepare the continuation prompt and trace preview
 
 ## Reference Docs
 

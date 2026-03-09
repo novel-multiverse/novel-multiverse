@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
+import { ContinueBranchRequestSchema } from '@novel-multiverse/agent-protocol';
 import {
   BranchSchema,
   BranchRunSchema,
@@ -39,6 +40,7 @@ const stories = new Map<string, Story>();
 const nodes = new Map<string, StoryNode>();
 const branches = new Map<string, Branch>();
 const branchRuns = new Map<string, BranchRun>();
+const agentLoopBaseUrl = process.env.AGENT_LOOP_BASE_URL || 'http://127.0.0.1:4102';
 
 export const storyApp = new Hono();
 
@@ -132,29 +134,62 @@ storyApp.get('/stories/:storyId/graph', (c) => {
   return c.json(graph);
 });
 
-storyApp.post('/branch-runs', async (c) => {
-  const payload = z.object({
-    branchId: z.string(),
-    sourceNodeId: z.string(),
-  }).parse(await c.req.json());
-
-  if (!branches.has(payload.branchId)) {
+storyApp.post('/branches/:branchId/runs', async (c) => {
+  const branchId = c.req.param('branchId');
+  const branch = branches.get(branchId);
+  if (!branch) {
     return c.json({ error: 'Branch not found' }, 404);
   }
 
-  const run = BranchRunSchema.parse({
-    id: createId('run'),
-    branchId: payload.branchId,
-    sourceNodeId: payload.sourceNodeId,
-    status: 'pending',
-    outputNodeId: null,
-    traceId: null,
-    createdAt: nowIso(),
-    updatedAt: nowIso(),
+  const sourceNode = nodes.get(branch.sourceNodeId);
+  if (!sourceNode) {
+    return c.json({ error: 'Source node not found' }, 404);
+  }
+
+  const payload = z.object({
+    maxNewNodes: z.number().int().positive().optional(),
+    continuityNotes: z.array(z.string()).optional(),
+  }).parse(await c.req.json().catch(() => ({})));
+
+  const request = ContinueBranchRequestSchema.parse({
+    branchId: branch.id,
+    branchIntent: branch.intent,
+    maxNewNodes: payload.maxNewNodes ?? 1,
+    context: {
+      storyId: sourceNode.storyId,
+      sourceNodeId: sourceNode.id,
+      sourceNodeTitle: sourceNode.title,
+      sourceNodeContent: sourceNode.content,
+      worldStateSnapshot: sourceNode.worldStateSnapshot,
+      characterStateSnapshot: sourceNode.characterStateSnapshot,
+      timelineSnapshot: sourceNode.timelineSnapshot,
+      openLoops: sourceNode.openLoops,
+      promptContextDigest: sourceNode.promptContextDigest,
+      continuityNotes: payload.continuityNotes ?? [],
+    },
   });
 
+  const response = await fetch(`${agentLoopBaseUrl}/branch-runs`, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify(request),
+  });
+
+  const responseBody = await response.json();
+  if (!response.ok) {
+    return c.json(responseBody, response.status as 400 | 401 | 403 | 404 | 500 | 502);
+  }
+
+  const run = BranchRunSchema.parse(responseBody);
   branchRuns.set(run.id, run);
-  return c.json(run, 201);
+  branches.set(branch.id, {
+    ...branch,
+    status: 'active',
+  });
+
+  return c.json(run, 202);
 });
 
 storyApp.get('/runs/:runId', (c) => {

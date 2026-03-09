@@ -50,6 +50,11 @@ export const BranchRunSchema = z.object({
   status: BranchRunStatusSchema,
   outputNodeId: z.string().nullable(),
   traceId: z.string().nullable(),
+  task: z.string().nullable().default(null),
+  outputPreview: z.string().default(''),
+  promptPreview: z.string().default(''),
+  plannedTools: z.array(z.string()).default([]),
+  trace: z.unknown().nullable().default(null),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
@@ -67,4 +72,3 @@ export type StoryNode = z.infer<typeof StoryNodeSchema>;
 export type Branch = z.infer<typeof BranchSchema>;
 export type BranchRun = z.infer<typeof BranchRunSchema>;
 export type StoryGraph = z.infer<typeof StoryGraphSchema>;
-
